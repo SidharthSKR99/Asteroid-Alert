@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: asteroid-api
+
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5433/asteroid_db
+    username: asteroid_user
+    password: asteroid_pass
+    driver-class-name: org.postgresql.Driver
+  
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+
+  # JPA/Hibernate Settings
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Kafka Configuration
+  kafka:
+    bootstrap-servers: localhost:29092
+    consumer:
+      group-id: alert-processor
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.asteroid.kafka"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# Application Custom Properties
+app:
+  jwt:
+    secret: ${JWT_SECRET:asteroid-jwt-secret-key-change-in-production-2024-secure-extension}
+    expiration-ms: 86400000
+  nasa:
+    api-key: ${NASA_API_KEY:DEMO_KEY}
+    base-url: https://api.nasa.gov/neo/rest/v1
+  ml-service:
+    url: ${ML_SERVICE_URL:http://localhost:8000}
