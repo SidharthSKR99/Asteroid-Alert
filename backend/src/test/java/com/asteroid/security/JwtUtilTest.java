@@ -67,4 +67,19 @@ class JwtUtilTest {
                 "ADMIN", orgId);
         assertEquals(orgId, jwtUtil.getOrganizationId(token));
     }
+
+    @Test
+    void validateTokenWithUsername_shouldReturnTrueForMatchingUser() {
+        UUID userId = UUID.randomUUID();
+        String token = jwtUtil.generateToken(userId, "user@test.com", "ADMIN", UUID.randomUUID());
+        assertTrue(jwtUtil.validateToken(token, "user@test.com"),
+                "Should return true for a valid token with the matching username");
+    }
+
+    @Test
+    void validateTokenWithUsername_shouldReturnFalseForWrongUsername() {
+        String token = jwtUtil.generateToken(UUID.randomUUID(), "user@test.com", "ADMIN", UUID.randomUUID());
+        assertFalse(jwtUtil.validateToken(token, "other@test.com"),
+                "Should return false when username does not match token");
+    }
 }

@@ -71,7 +71,7 @@ public class JwtUtil {
     public boolean validateToken(String token, String username) {
         try {
             String tokenUsername = extractUsername(token);
-            return (tokenUsername.equals(username) && !validateToken(token));
+            return (tokenUsername.equals(username) && validateToken(token));
         } catch (JwtException | IllegalArgumentException e) {
             return false;
         }

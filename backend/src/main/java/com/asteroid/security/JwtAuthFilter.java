@@ -5,6 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Component
+@Slf4j
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
 
@@ -43,9 +45,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                 auth.setDetails(orgId); // Store orgId in auth details for controllers
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } catch (Exception e) {
-                // Log the error to understand why auth failed
-                System.out.println("JWT Auth Failed: " + e.getMessage());
-                e.printStackTrace();
+                log.warn("JWT auth failed: {}", e.getMessage());
             }
         }
 

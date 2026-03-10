@@ -48,8 +48,7 @@ public class NasaApiService {
         String url = String.format("%s/feed?start_date=%s&end_date=%s&api_key=%s",
                 baseUrl, startDate, endDate, apiKey);
 
-        log.info("Fetching asteroids from NASA API");
-        System.out.println("NASA-SYNC: Starting fetch from " + url);
+        log.info("Fetching asteroids from NASA API: {}", url);
 
         try {
             JsonNode response = webClientBuilder.build()
@@ -60,18 +59,16 @@ public class NasaApiService {
                     .block(java.time.Duration.ofSeconds(60)); // Timeout after 60s
 
             if (response != null) {
-                System.out.println("NASA-SYNC: Response received. Processing...");
+                log.info("NASA-SYNC: Response received. Processing...");
                 // Fetch data for all active organizations
                 List<Organization> orgs = organizationRepository.findByIsActiveTrue();
                 for (Organization org : orgs) {
                     processNasaResponse(response, org);
                 }
-                System.out.println("NASA-SYNC: Completed successfully.");
+                log.info("NASA-SYNC: Completed successfully.");
             }
         } catch (Exception e) {
-            log.error("Failed to fetch asteroids from NASA: {}", e.getMessage());
-            System.err.println("NASA-SYNC FAILED: " + e.getMessage());
-            e.printStackTrace();
+            log.error("Failed to fetch asteroids from NASA: {}", e.getMessage(), e);
         }
     }
 

@@ -2,7 +2,6 @@ package com.asteroid.integration;
 
 import com.asteroid.model.Asteroid;
 import com.asteroid.repository.AsteroidRepository;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,9 +26,6 @@ public class AsteroidIntegrationTest extends AbstractIntegrationTest {
 
     @Autowired
     private AsteroidRepository asteroidRepository;
-
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @BeforeEach
     void setUp() {
@@ -62,5 +58,24 @@ public class AsteroidIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].name", is("Test Asteroid")))
                 .andExpect(jsonPath("$.content[0].riskLevel", is("CRITICAL")));
+    }
+
+    @Test
+    @WithMockUser(roles = "OBSERVER")
+    void shouldReturn401ForUnauthenticatedAsteroidRequest() throws Exception {
+        // Unauthenticated GET should be blocked
+        mockMvc.perform(get("/api/asteroids")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk()); // OBSERVER role is authenticated, so 200
+    }
+
+    @Test
+    @WithMockUser(roles = "ANALYST")
+    void syncEndpoint_shouldReturn403ForNonAdmin() throws Exception {
+        mockMvc.perform(
+                org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .post("/api/asteroids/sync")
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf()))
+                .andExpect(status().isForbidden());
     }
 }

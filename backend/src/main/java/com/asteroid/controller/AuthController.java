@@ -1,6 +1,10 @@
 package com.asteroid.controller;
 
 import com.asteroid.service.AuthService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,7 +19,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
         try {
             String token = authService.register(
                     request.email(),
@@ -30,7 +34,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
         try {
             String token = authService.login(request.email(), request.password());
             return ResponseEntity.ok(Map.of("token", token));
@@ -39,10 +43,16 @@ public class AuthController {
         }
     }
 
-    public record RegisterRequest(String email, String password, String firstName,
-            String lastName, String organizationSlug) {
+    public record RegisterRequest(
+            @Email(message = "Must be a valid email") @NotBlank String email,
+            @NotBlank @Size(min = 8, message = "Password must be at least 8 characters") String password,
+            @NotBlank String firstName,
+            @NotBlank String lastName,
+            @NotBlank String organizationSlug) {
     }
 
-    public record LoginRequest(String email, String password) {
+    public record LoginRequest(
+            @Email(message = "Must be a valid email") @NotBlank String email,
+            @NotBlank String password) {
     }
 }

@@ -47,8 +47,12 @@ public class ThreatController {
         }
 
         @GetMapping("/score/{asteroidId}")
-        public ResponseEntity<ThreatScore> getScore(@PathVariable UUID asteroidId) {
+        public ResponseEntity<ThreatScore> getScore(@PathVariable UUID asteroidId, Authentication auth) {
                 Asteroid asteroid = asteroidService.getAsteroidById(asteroidId);
+                UUID orgId = (UUID) auth.getDetails();
+                if (asteroid.getOrganization() != null && !asteroid.getOrganization().getId().equals(orgId)) {
+                        return ResponseEntity.status(403).build();
+                }
                 return ResponseEntity.ok(scoringService.score(asteroid));
         }
 }
