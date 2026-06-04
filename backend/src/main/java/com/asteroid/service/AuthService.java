@@ -1,5 +1,7 @@
 package com.asteroid.service;
 
+import com.asteroid.exception.BadRequestException;
+import com.asteroid.exception.ResourceNotFoundException;
 import com.asteroid.model.Organization;
 import com.asteroid.model.User;
 import com.asteroid.model.UserOrganization;
@@ -31,14 +33,14 @@ public class AuthService {
     public String register(String email, String password, String firstName,
             String lastName, String organizationSlug) {
         if (userRepository.existsByEmail(email)) {
-            throw new RuntimeException("Email already exists");
+            throw new BadRequestException("Email already exists");
         }
 
         Organization org = organizationRepository.findBySlug(organizationSlug)
-                .orElseThrow(() -> new RuntimeException("Organization not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Organization not found"));
 
         var defaultRole = roleRepository.findByName("OBSERVER")
-                .orElseThrow(() -> new RuntimeException("Default role not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Default role not found"));
 
         User user = new User();
         user.setEmail(email);
@@ -60,22 +62,23 @@ public class AuthService {
                 defaultRole.getName(), org.getId());
     }
 
+    @Transactional(readOnly = true)
     public String login(String email, String password) {
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Invalid credentials"));
+                .orElseThrow(() -> new BadRequestException("Invalid credentials"));
 
         if (!passwordEncoder.matches(password, user.getPasswordHash())) {
-            throw new RuntimeException("Invalid credentials");
+            throw new BadRequestException("Invalid credentials");
         }
 
         if (!user.getIsActive()) {
-            throw new RuntimeException("Account is disabled");
+            throw new BadRequestException("Account is disabled");
         }
 
         // Get user's first organization and role
         var userOrgs = userOrgRepository.findByUserId(user.getId());
         if (userOrgs.isEmpty()) {
-            throw new RuntimeException("User has no organization assignment");
+            throw new ResourceNotFoundException("User has no organization assignment");
         }
 
         UserOrganization userOrg = userOrgs.get(0);
@@ -85,6 +88,6 @@ public class AuthService {
 
     public User getCurrentUser(UUID userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
 }

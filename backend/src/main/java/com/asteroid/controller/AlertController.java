@@ -75,7 +75,8 @@ public class AlertController {
             @RequestBody Map<String, String> body,
             Authentication auth) {
         UUID userId = (UUID) auth.getPrincipal();
-        return ResponseEntity.ok(alertService.dismissAlert(id, userId, body.get("reason")));
+        UUID orgId = (UUID) auth.getDetails();
+        return ResponseEntity.ok(alertService.dismissAlert(id, userId, orgId, body.get("reason")));
     }
 
     public record AlertConfigRequest(String name, Boolean hazardousOnly,

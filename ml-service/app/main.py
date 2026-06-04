@@ -40,7 +40,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="NEOSS ML Service",
-    description="Asteroid threat classification using scikit-learn Logistic Regression",
+    description="Asteroid threat classification using scikit-learn Random Forest Classifier",
     version="1.0.0",
     lifespan=lifespan,
 )

@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import java.math.BigDecimal;
@@ -28,7 +29,6 @@ public class NasaApiService {
     private final AsteroidRepository asteroidRepository;
     private final AsteroidEventProducer eventProducer;
     private final OrganizationRepository organizationRepository;
-    private final ThreatScoringService scoringService;
 
     @Value("${app.nasa.api-key}")
     private String apiKey;
@@ -72,6 +72,7 @@ public class NasaApiService {
         }
     }
 
+    @Transactional
     private void processNasaResponse(JsonNode response, Organization org) {
         JsonNode nearEarthObjects = response.get("near_earth_objects");
         if (nearEarthObjects == null)
@@ -118,39 +119,76 @@ public class NasaApiService {
         asteroid.setNeoReferenceId(neo.get("neo_reference_id").asText());
         asteroid.setName(neo.get("name").asText());
         asteroid.setNasaJplUrl(neo.has("nasa_jpl_url") ? neo.get("nasa_jpl_url").asText() : null);
-        asteroid.setAbsoluteMagnitudeH(new BigDecimal(neo.get("absolute_magnitude_h").asText()));
-        asteroid.setIsPotentiallyHazardous(neo.get("is_potentially_hazardous_asteroid").asBoolean());
-        asteroid.setIsSentryObject(neo.get("is_sentry_object").asBoolean());
 
-        JsonNode diameter = neo.get("estimated_diameter").get("kilometers");
-        asteroid.setEstimatedDiameterMinKm(new BigDecimal(diameter.get("estimated_diameter_min").asText()));
-        asteroid.setEstimatedDiameterMaxKm(new BigDecimal(diameter.get("estimated_diameter_max").asText()));
+        if (neo.has("absolute_magnitude_h") && !neo.get("absolute_magnitude_h").isNull()) {
+            asteroid.setAbsoluteMagnitudeH(new BigDecimal(neo.get("absolute_magnitude_h").asText()));
+        }
 
-        JsonNode closeApproach = neo.get("close_approach_data").get(0);
-        asteroid.setCloseApproachDate(LocalDate.parse(closeApproach.get("close_approach_date").asText()));
-        asteroid.setRelativeVelocityKph(new BigDecimal(
-                closeApproach.get("relative_velocity").get("kilometers_per_hour").asText()));
-        asteroid.setMissDistanceKm(new BigDecimal(
-                closeApproach.get("miss_distance").get("kilometers").asText()));
-        asteroid.setOrbitingBody(closeApproach.get("orbiting_body").asText());
+        if (neo.has("is_potentially_hazardous_asteroid")) {
+            asteroid.setIsPotentiallyHazardous(neo.get("is_potentially_hazardous_asteroid").asBoolean());
+        }
+        if (neo.has("is_sentry_object")) {
+            asteroid.setIsSentryObject(neo.get("is_sentry_object").asBoolean());
+        }
+
+        // Safely parse estimated diameter
+        JsonNode diameterNode = neo.has("estimated_diameter") ? neo.get("estimated_diameter") : null;
+        JsonNode kmNode = diameterNode != null && diameterNode.has("kilometers")
+                ? diameterNode.get("kilometers") : null;
+        if (kmNode != null) {
+            if (kmNode.has("estimated_diameter_min")) {
+                asteroid.setEstimatedDiameterMinKm(new BigDecimal(kmNode.get("estimated_diameter_min").asText()));
+            }
+            if (kmNode.has("estimated_diameter_max")) {
+                asteroid.setEstimatedDiameterMaxKm(new BigDecimal(kmNode.get("estimated_diameter_max").asText()));
+            }
+        }
+
+        // Safely parse close approach data
+        JsonNode closeApproachArray = neo.has("close_approach_data") ? neo.get("close_approach_data") : null;
+        if (closeApproachArray != null && closeApproachArray.isArray() && closeApproachArray.size() > 0) {
+            JsonNode closeApproach = closeApproachArray.get(0);
+
+            if (closeApproach.has("close_approach_date")) {
+                asteroid.setCloseApproachDate(LocalDate.parse(closeApproach.get("close_approach_date").asText()));
+            }
+            if (closeApproach.has("close_approach_date_full") && !closeApproach.get("close_approach_date_full").isNull()) {
+                try {
+                    asteroid.setCloseApproachDateFull(
+                            LocalDateTime.parse(closeApproach.get("close_approach_date_full").asText(),
+                                    DateTimeFormatter.ofPattern("yyyy-MMM-dd HH:mm")));
+                } catch (Exception e) {
+                    log.debug("Could not parse close_approach_date_full: {}", e.getMessage());
+                }
+            }
+
+            if (closeApproach.has("relative_velocity")) {
+                JsonNode velNode = closeApproach.get("relative_velocity");
+                if (velNode.has("kilometers_per_hour")) {
+                    asteroid.setRelativeVelocityKph(new BigDecimal(velNode.get("kilometers_per_hour").asText()));
+                }
+            }
+            if (closeApproach.has("miss_distance")) {
+                JsonNode missNode = closeApproach.get("miss_distance");
+                if (missNode.has("kilometers")) {
+                    asteroid.setMissDistanceKm(new BigDecimal(missNode.get("kilometers").asText()));
+                }
+            }
+            if (closeApproach.has("orbiting_body")) {
+                asteroid.setOrbitingBody(closeApproach.get("orbiting_body").asText());
+            }
+        }
 
         if (asteroid.getCreatedAt() == null) {
             asteroid.setCreatedAt(LocalDateTime.now());
         }
         asteroid.setUpdatedAt(LocalDateTime.now());
 
-        // Calculate Threat Score (Physics-based)
-        try {
-            com.asteroid.dto.ThreatScore score = scoringService.score(asteroid);
-            asteroid.setRiskScore(score.getScore());
-            asteroid.setRiskLevel(score.getRiskLevel());
-        } catch (Exception e) {
-            log.warn("Failed to calculate risk score for {}: {}", asteroid.getName(), e.getMessage());
-            // Default to MINIMAL if scoring fails
-            if (asteroid.getRiskScore() == null) {
-                asteroid.setRiskScore(0);
-                asteroid.setRiskLevel("MINIMAL");
-            }
+        // Threat scoring is handled asynchronously by ThreatScoringConsumer
+        // via Kafka to avoid duplicate scoring race conditions.
+        if (asteroid.getRiskScore() == null) {
+            asteroid.setRiskScore(0);
+            asteroid.setRiskLevel("MINIMAL");
         }
     }
 }

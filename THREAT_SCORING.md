@@ -2,7 +2,7 @@
 
 ## Overview
 
-NEOSS includes an **ML-powered Threat Risk Scoring Engine** that classifies asteroid danger using a **scikit-learn Logistic Regression** model trained on NASA NEO data.
+NEOSS includes an **ML-powered Threat Risk Scoring Engine** that classifies asteroid danger using a **scikit-learn Random Forest Classifier** model trained on NASA NEO data.
 
 The system uses a **ML-first, rule-based fallback** architecture:
 - **Primary**: Python ML microservice (FastAPI + scikit-learn)
@@ -22,9 +22,9 @@ graph LR
         MLC -->|HTTP POST /predict| ML
     end
     subgraph Python ML Service
-        ML[FastAPI] --> LR[LogisticRegression]
-        LR --> SC[StandardScaler]
-        LR --> JB[(joblib model)]
+        ML[FastAPI] --> RF[RandomForestClassifier]
+        RF --> SC[StandardScaler]
+        RF --> JB[(joblib model)]
     end
 ```
 
@@ -32,14 +32,15 @@ graph LR
 
 ## The ML Model
 
-### Algorithm: Logistic Regression
+### Algorithm: Random Forest Classifier
 
-**Why Logistic Regression?**
-- Binary classification (hazardous vs non-hazardous) — perfect fit
-- **Interpretable** — coefficients directly show feature importance
-- Fast inference (~0.1ms per prediction)
+**Why Random Forest?**
+- Binary classification (hazardous vs non-hazardous) — handles non-linear decision boundaries
+- **Feature importances** — built-in importance scores show which features matter most
+- Fast inference (~1ms per prediction), no GPU required
+- Robust to overfitting with `class_weight='balanced'` for imbalanced data
 - Works well with small datasets (NASA gives ~100 NEOs per week)
-- No GPU required
+- Ensemble of 100 decision trees — more stable than a single model
 
 ### Features (5 inputs)
 
@@ -68,7 +69,7 @@ NASA NeoWs API (7-day windows × 10 pages)
         ↓
     Stratified 80/20 train/test split
         ↓
-    LogisticRegression(class_weight='balanced', C=1.0)
+    RandomForestClassifier(n_estimators=100, class_weight='balanced', n_jobs=-1)
         ↓
     Evaluate: accuracy, precision, recall, F1, confusion matrix
         ↓
@@ -127,11 +128,11 @@ Every prediction includes **feature contributions** showing what drove the score
     "absolute_magnitude_h": 12.5,
     "is_sentry_object": 5.5
   },
-  "model_type": "LogisticRegression"
+  "model_type": "RandomForestClassifier"
 }
 ```
 
-Contributions are derived from `coefficient × scaled_feature_value`, normalized to show relative percentages.
+Contributions are derived from the model's `feature_importances_` (mean decrease in impurity across all trees), normalized to show relative percentages. Note: these are global importances, not per-prediction explanations.
 
 ---
 
@@ -195,13 +196,13 @@ http://localhost:8000/docs
 ## Interview Talking Points
 
 > **"What AI did you use?"**
-> *"I built a Python ML microservice using scikit-learn's Logistic Regression classifier. It's trained on NASA's Near Earth Object dataset — I fetch historical NEO data from the NeoWs API, extract 5 features (diameter, miss distance, velocity, magnitude, sentry status), normalize them with StandardScaler, and train with balanced class weights to handle the 85/15 hazardous/non-hazardous imbalance."*
+> *"I built a Python ML microservice using scikit-learn's Random Forest Classifier. It's trained on NASA's Near Earth Object dataset — I fetch historical NEO data from the NeoWs API, extract 5 features (diameter, miss distance, velocity, magnitude, sentry status), normalize them with StandardScaler, and train an ensemble of 100 decision trees with balanced class weights to handle the 85/15 hazardous/non-hazardous imbalance."*
 
-> **"Why Logistic Regression?"**
-> *"Three reasons: First, it's a binary classification problem — hazardous or not — which LR handles natively. Second, the learned coefficients are directly interpretable, so I can show analysts exactly which features drove the score. Third, inference is sub-millisecond, critical for real-time scoring in my Kafka pipeline."*
+> **"Why Random Forest?"**
+> *"Three reasons: First, it handles non-linear relationships between features — asteroid danger isn't a simple linear function. Second, ensemble feature importances show analysts which factors matter most. Third, inference is ~1ms, fast enough for real-time scoring in my Kafka pipeline, and the ensemble of 100 trees is robust against overfitting on small datasets."*
 
 > **"What if the ML service goes down?"**
 > *"The Java backend uses a ML-first with rule-based fallback pattern. If the Python service is unreachable, it falls back to a local weighted scoring model. In production, I'd wrap this with a circuit breaker using Resilience4j."*
 
 > **"How do you evaluate the model?"**
-> *"I use a stratified 80/20 train/test split and track accuracy, precision, recall, and F1 score. The /model/info endpoint exposes all metrics live. I specifically use class_weight='balanced' to handle the imbalanced dataset — most NEOs are non-hazardous."*
+> *"I use a stratified 80/20 train/test split and track accuracy, precision, recall, and F1 score. The /model/info endpoint exposes all metrics live. I specifically use class_weight='balanced' to handle the imbalanced dataset — most NEOs are non-hazardous. Random Forest also gives me out-of-bag error estimates for free."*

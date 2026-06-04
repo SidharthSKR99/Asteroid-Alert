@@ -10,7 +10,12 @@ import com.asteroid.repository.OrganizationRepository;
 import com.asteroid.websocket.WebSocketService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.kafka.annotation.DltHandler;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.annotation.RetryableTopic;
+import org.springframework.kafka.retrytopic.TopicSuffixingStrategy;
+import org.springframework.messaging.handler.annotation.Header;
+import org.springframework.retry.annotation.Backoff;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -28,6 +33,12 @@ public class AsteroidEventConsumer {
     private final OrganizationRepository orgRepo;
     private final WebSocketService webSocketService;
 
+    @RetryableTopic(
+            attempts = "3",
+            backoff = @Backoff(delay = 1000, multiplier = 2.0),
+            topicSuffixingStrategy = TopicSuffixingStrategy.SUFFIX_WITH_INDEX_VALUE,
+            dltTopicSuffix = "-dlt"
+    )
     @KafkaListener(topics = "asteroid-events", groupId = "alert-processor")
     public void processAsteroidEvent(AsteroidEvent event) {
         log.info("Processing asteroid event: {} for org {}", event.getName(), event.getOrganizationId());
@@ -45,6 +56,10 @@ public class AsteroidEventConsumer {
 
                 // Set organization
                 Organization org = orgRepo.findById(orgId).orElse(null);
+                if (org == null) {
+                    log.warn("Organization {} not found, skipping alert for {}", orgId, event.getName());
+                    continue;
+                }
                 alert.setOrganization(org);
                 alert.setConfiguration(config);
                 alert.setSeverity(config.getSeverity());
@@ -88,5 +103,11 @@ public class AsteroidEventConsumer {
                 event.getMissDistanceKm(),
                 event.getEstimatedDiameterKm(),
                 config.getName());
+    }
+    @DltHandler
+    public void handleDlt(AsteroidEvent event, @Header("kafka_receivedTopic") String topic) {
+        log.error("DLT [alert-processor]: event for '{}' failed all retries. Dead-lettered from topic: {}",
+                event != null ? event.getName() : "unknown", topic);
+        // Production: persist to failed_events table, alert ops team
     }
 }

@@ -4,11 +4,92 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="69394593-7aaf-4ee6-86e1-9cb8b9277db1" name="Changes" comment="" />
+    <list default="true" id="69394593-7aaf-4ee6-86e1-9cb8b9277db1" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/THREAT_SCORING.md" beforeDir="false" afterPath="$PROJECT_DIR$/THREAT_SCORING.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/AlertController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/AlertController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/DashboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/controller/DashboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/AnalyticsConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/AnalyticsConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/AsteroidEventConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/AsteroidEventConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/ThreatScoringConsumer.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/kafka/ThreatScoringConsumer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/AlertService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/AlertService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/MlScoringClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/MlScoringClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/NasaApiService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/NasaApiService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/ThreatScoringService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/asteroid/service/ThreatScoringService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/com/asteroid/service/AlertServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/com/asteroid/service/AlertServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/com/asteroid/service/AuthServiceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/com/asteroid/service/AuthServiceTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/AsteroidApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/AsteroidApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/OpenApiConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/OpenApiConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/SecurityConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/SecurityConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/TenantInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/TenantInterceptor.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebMvcConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebMvcConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebSocketAuthInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebSocketAuthInterceptor.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebSocketConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/config/WebSocketConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AlertController$AlertConfigRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AlertController$AlertConfigRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AlertController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AlertController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AsteroidController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AsteroidController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController$LoginRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController$LoginRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController$RegisterRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController$RegisterRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/AuthController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/DashboardController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/DashboardController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/HealthController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/HealthController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/ThreatController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/controller/ThreatController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/AlertNotification.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/AlertNotification.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScore$ThreatScoreBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScore$ThreatScoreBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScore.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScore.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScoreSummary$ThreatScoreSummaryBuilder.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScoreSummary$ThreatScoreSummaryBuilder.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScoreSummary.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/dto/ThreatScoreSummary.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AnalyticsConsumer.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AnalyticsConsumer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEvent.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEvent.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEventConsumer.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEventConsumer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEventProducer.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidEventProducer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidPositionEvent.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/AsteroidPositionEvent.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/SimulatedSensorService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/SimulatedSensorService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/ThreatScoringConsumer.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/kafka/ThreatScoringConsumer.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/AlertConfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/AlertConfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/AlertHistory.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/AlertHistory.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Asteroid.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Asteroid.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Organization.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Organization.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Permission.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Permission.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Role.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/Role.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/UserOrganization.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/model/UserOrganization.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AlertConfigurationRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AlertConfigurationRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AlertHistoryRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AlertHistoryRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AsteroidRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/AsteroidRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/OrganizationRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/OrganizationRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/RoleRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/RoleRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/UserOrganizationRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/UserOrganizationRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/UserRepository.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/repository/UserRepository.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/scheduler/NasaFetchScheduler.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/scheduler/NasaFetchScheduler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/security/JwtAuthFilter.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/security/JwtAuthFilter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/security/JwtUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/security/JwtUtil.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AlertService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AlertService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AsteroidService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AsteroidService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AuthService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/AuthService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/MlScoringClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/MlScoringClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/NasaApiService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/NasaApiService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/ThreatScoringService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/service/ThreatScoringService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/asteroid/websocket/WebSocketService.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/asteroid/websocket/WebSocketService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/test-classes/com/asteroid/service/AlertServiceTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/test-classes/com/asteroid/service/AlertServiceTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/test-classes/com/asteroid/service/AuthServiceTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/test-classes/com/asteroid/service/AuthServiceTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ml-service/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/ml-service/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ml-service/app/model.py" beforeDir="false" afterPath="$PROJECT_DIR$/ml-service/app/model.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -18,19 +99,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.AsteroidApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/USER/OneDrive/Desktop/Projects/Astroid&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.20574713&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.AsteroidApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "model-2",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/USER/OneDrive/Desktop/Projects/Astroid",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.20574713",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="Astroid" />

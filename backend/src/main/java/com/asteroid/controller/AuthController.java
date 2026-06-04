@@ -19,28 +19,20 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@Valid @RequestBody RegisterRequest request) {
-        try {
-            String token = authService.register(
-                    request.email(),
-                    request.password(),
-                    request.firstName(),
-                    request.lastName(),
-                    request.organizationSlug());
-            return ResponseEntity.ok(Map.of("token", token));
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Map<String, String>> register(@Valid @RequestBody RegisterRequest request) {
+        String token = authService.register(
+                request.email(),
+                request.password(),
+                request.firstName(),
+                request.lastName(),
+                request.organizationSlug());
+        return ResponseEntity.ok(Map.of("token", token));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
-        try {
-            String token = authService.login(request.email(), request.password());
-            return ResponseEntity.ok(Map.of("token", token));
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<Map<String, String>> login(@Valid @RequestBody LoginRequest request) {
+        String token = authService.login(request.email(), request.password());
+        return ResponseEntity.ok(Map.of("token", token));
     }
 
     public record RegisterRequest(

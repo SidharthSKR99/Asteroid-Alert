@@ -17,7 +17,7 @@ import java.util.Map;
  * Threat Risk Scoring Engine — ML-First with Rule-Based Fallback
  * 
  * Strategy:
- * 1. Try Python ML microservice (scikit-learn Logistic Regression)
+ * 1. Try Python ML microservice (scikit-learn Random Forest Classifier)
  * 2. If ML service is unavailable → fall back to local weighted model
  * 
  * This dual-path design ensures scoring never fails, even if the ML

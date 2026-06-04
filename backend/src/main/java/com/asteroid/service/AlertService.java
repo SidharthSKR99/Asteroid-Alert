@@ -1,5 +1,7 @@
 package com.asteroid.service;
 
+import com.asteroid.exception.ResourceNotFoundException;
+import com.asteroid.exception.TenantAccessDeniedException;
 import com.asteroid.model.AlertConfiguration;
 import com.asteroid.model.AlertHistory;
 import com.asteroid.model.User;
@@ -45,12 +47,17 @@ public class AlertService {
         return historyRepository.save(alert);
     }
 
-    public AlertHistory dismissAlert(UUID alertId, UUID userId, String reason) {
+    public AlertHistory dismissAlert(UUID alertId, UUID userId, UUID orgId, String reason) {
         AlertHistory alert = historyRepository.findById(alertId)
-                .orElseThrow(() -> new RuntimeException("Alert not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Alert not found"));
+
+        // Tenant isolation: ensure alert belongs to caller's organization
+        if (alert.getOrganization() != null && !alert.getOrganization().getId().equals(orgId)) {
+            throw new TenantAccessDeniedException("Cannot dismiss alert from another organization");
+        }
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         alert.setIsDismissed(true);
         alert.setDismissedBy(user);

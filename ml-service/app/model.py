@@ -1,5 +1,5 @@
 """
-Asteroid Threat ML Model — Logistic Regression Classifier
+Asteroid Threat ML Model — Random Forest Classifier
 
 Trains on NASA's Near-Earth Object (NEO) data to classify asteroids as
 hazardous vs non-hazardous. Uses learned feature weights instead of
@@ -158,7 +158,7 @@ def generate_synthetic_data(n: int = 2000) -> pd.DataFrame:
 
 def train_model(data: pd.DataFrame | None = None) -> dict:
     """
-    Train a logistic regression classifier.
+    Train a Random Forest classifier.
 
     Returns metrics dict with accuracy, precision, recall, F1, confusion matrix,
     and learned feature importances.

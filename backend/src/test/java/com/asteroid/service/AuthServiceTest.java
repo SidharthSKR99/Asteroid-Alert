@@ -1,5 +1,6 @@
 package com.asteroid.service;
 
+import com.asteroid.exception.BadRequestException;
 import com.asteroid.model.*;
 import com.asteroid.repository.*;
 import com.asteroid.security.JwtUtil;
@@ -71,7 +72,7 @@ class AuthServiceTest {
     void register_shouldThrowWhenEmailExists() {
         when(userRepository.existsByEmail("test@test.com")).thenReturn(true);
 
-        assertThrows(RuntimeException.class,
+        assertThrows(BadRequestException.class,
                 () -> authService.register("test@test.com", "pass123", "Test",
                         "User", "demo-org"));
     }
@@ -119,7 +120,7 @@ class AuthServiceTest {
         when(userRepository.findByEmail("test@test.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("wrongpass", "$2a$10$hashed")).thenReturn(false);
 
-        assertThrows(RuntimeException.class,
+        assertThrows(BadRequestException.class,
                 () -> authService.login("test@test.com", "wrongpass"));
     }
 
@@ -134,7 +135,7 @@ class AuthServiceTest {
         when(userRepository.findByEmail("test@test.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches("pass123", "$2a$10$hashed")).thenReturn(true);
 
-        assertThrows(RuntimeException.class,
+        assertThrows(BadRequestException.class,
                 () -> authService.login("test@test.com", "pass123"));
     }
 }

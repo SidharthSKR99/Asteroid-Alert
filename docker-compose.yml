@@ -44,5 +44,51 @@ services:
       interval: 5s
       retries: 5
 
+  # --- ML Service (Python) ---
+  ml-service:
+    build: ./ml-service
+    container_name: asteroid-ml-service
+    ports:
+      - "8000:8000"
+    environment:
+      - NASA_API_KEY=${NASA_API_KEY:-DEMO_KEY}
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # --- Backend (Spring Boot) ---
+  backend:
+    build: ./backend
+    container_name: asteroid-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      ml-service:
+        condition: service_started
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/asteroid_db
+      - SPRING_DATASOURCE_USERNAME=asteroid_user
+      - SPRING_DATASOURCE_PASSWORD=asteroid_pass
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - ML_SERVICE_URL=http://ml-service:8000
+      - JWT_SECRET=${JWT_SECRET:-asteroid-jwt-secret-key-change-in-production-2024-secure-extension}
+      - NASA_API_KEY=${NASA_API_KEY:-DEMO_KEY}
+
+  # --- Frontend (React + Nginx) ---
+  frontend:
+    build: ./frontend
+    container_name: asteroid-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
